@@ -1,10 +1,12 @@
-# JOJO DEV TV
+# ![JOJO DEV TV](docs/neon/cover.svg)
 
 [Watch live](https://jojo-dev-tv.vercel.app) · [Browse channels](https://jojo-dev-tv.vercel.app/browse) · [Catalog](src/lib/catalog.ts) · [Player](src/components/player.tsx)
 
 A Thai-language TV guide and streaming player built with **Next.js, TypeScript and hls.js**. Search by channel, country or category, then open a stream. Favorites and watch history stay in the browser.
 
 ## From catalog to playback
+
+![Browse a channel, sign media URLs and play the stream in the HLS player.](docs/neon/flow.svg)
 
 1. **Discover** — The server combines channel metadata, logos and stream sources from [iptv-org](https://github.com/iptv-org/api). A 45-minute memory cache reduces upstream requests and retains the last successful result if a refresh fails.
 2. **Play** — The media proxy rewrites HLS playlist links. [Signed requests](src/lib/signing.ts) include an expiry time. The browser player can try a backup source when one is available.
@@ -14,13 +16,12 @@ A Thai-language TV guide and streaming player built with **Next.js, TypeScript a
 
 Use Node.js 20 or later. Run `npm install`, then `npm run dev`. Visit [localhost:43180](http://127.0.0.1:43180). Set a private `MEDIA_SIGNING_SECRET` for deployment. Keep the built-in fallback for local development only.
 
----
-
-## คู่มือภาษาไทย
+<details>
+<summary><strong>คู่มือภาษาไทย · ฟีเจอร์ การติดตั้ง และสถาปัตยกรรม</strong></summary>
 
 เว็บ full-stack สำหรับดู **ทีวีสดจากทั่วโลก** แคตตาล็อกมาจาก [iptv-org](https://github.com/iptv-org/api) เล่นผ่านเครื่องเล่น HLS และมีพร็อกซีมีเดียที่ลงลายเซ็นฝั่งเซิร์ฟเวอร์
 
-## ฟีเจอร์
+### ฟีเจอร์
 
 - ช่องนับพันจากหลายสิบประเทศ กรองตามประเทศ หมวดหมู่ และการค้นหา
 - เครื่องเล่นสด (HLS) พร้อมสลับไปสัญญาณสำรอง
@@ -29,7 +30,7 @@ Use Node.js 20 or later. Run `npm install`, then `npm run dev`. Visit [localhost
 - UI มืดสไตล์โรงภาพยนตร์ ใช้ได้ทั้งเดสก์ท็อปและมือถือ
 - ภาษาอินเทอร์เฟซ: ไทย
 
-## รันบนเครื่องคุณ
+### รันบนเครื่องคุณ
 
 ต้องมี Node.js 20+
 
@@ -47,7 +48,7 @@ npm run build
 npm start
 ```
 
-## ตัวแปรสภาพแวดล้อม
+### ตัวแปรสภาพแวดล้อม
 
 คัดลอก `.env.example` เป็น `.env.local` ถ้าต้องการเปลี่ยนคีย์ลงลายเซ็นพร็อกซี:
 
@@ -57,7 +58,7 @@ MEDIA_SIGNING_SECRET=ใส่รหัสลับแบบสุ่ม
 
 ถ้าไม่มีไฟล์นี้ แอปยังทำงานได้ด้วยคีย์สำหรับพัฒนา
 
-## สถาปัตยกรรม
+### สถาปัตยกรรม
 
 - **Next.js App Router** — หน้า SSR + Route Handlers
 - **แคตตาล็อกเซิร์ฟเวอร์** — รวมช่อง สตรีม โลโก้ ประเทศ หมวดหมู่ (แคชในหน่วยความจำ 45 นาที)
@@ -68,7 +69,7 @@ MEDIA_SIGNING_SECRET=ใส่รหัสลับแบบสุ่ม
 
 สัญญาณออกอากาศเป็นสาธารณะ อาจขาด ถูกจำกัดพื้นที่ หรือเข้ากันไม่ได้กับ CORS JOJO DEV TV ไม่สังกัดสถานีใด
 
-## สคริปต์
+### สคริปต์
 
 | คำสั่ง | หน้าที่ |
 | --- | --- |
@@ -76,3 +77,9 @@ MEDIA_SIGNING_SECRET=ใส่รหัสลับแบบสุ่ม
 | `npm run build` | สร้างเวอร์ชันโปรดักชัน |
 | `npm start` | รันผลบิลด์ |
 | `npm run lint` | ESLint |
+
+</details>
+
+---
+
+[← jonatsoku3](https://github.com/jonatsoku3) &nbsp; · &nbsp; **01 / 04** &nbsp; · &nbsp; [Next project — AI Quality Inspection →](https://github.com/jonatsoku3/AI-Quality-Inspection)
