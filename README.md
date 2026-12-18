@@ -82,4 +82,4 @@ MEDIA_SIGNING_SECRET=ใส่รหัสลับแบบสุ่ม
 
 ---
 
-[← jonatsoku3](https://github.com/jonatsoku3) &nbsp; · &nbsp; **01 / 04** &nbsp; · &nbsp; [Next project — AI Quality Inspection →](https://github.com/jonatsoku3/AI-Quality-Inspection)
+[← jonatsoku3](https://github.com/jonatsoku3) &nbsp; · &nbsp; **01 / 06** &nbsp; · &nbsp; [Next project — AI Quality Inspection →](https://github.com/jonatsoku3/AI-Quality-Inspection)
