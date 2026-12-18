@@ -1,5 +1,23 @@
 # JOJO DEV TV
 
+[Watch live](https://jojo-dev-tv.vercel.app) · [Browse channels](https://jojo-dev-tv.vercel.app/browse) · [Catalog](src/lib/catalog.ts) · [Player](src/components/player.tsx)
+
+A Thai-language TV guide and streaming player built with **Next.js, TypeScript and hls.js**. Search by channel, country or category, then open a stream. Favorites and watch history stay in the browser.
+
+## From catalog to playback
+
+1. **Discover** — The server combines channel metadata, logos and stream sources from [iptv-org](https://github.com/iptv-org/api). A 45-minute memory cache reduces upstream requests and retains the last successful result if a refresh fails.
+2. **Play** — The media proxy rewrites HLS playlist links. [Signed requests](src/lib/signing.ts) include an expiry time. The browser player can try a backup source when one is available.
+3. **Recover** — Some broadcasts may be offline or region-restricted. To explore the interface independently of stream availability, open [the country list](https://jojo-dev-tv.vercel.app/countries) and filter the catalog.
+
+## Local development
+
+Use Node.js 20 or later. Run `npm install`, then `npm run dev`. Visit [localhost:43180](http://127.0.0.1:43180). Set a private `MEDIA_SIGNING_SECRET` for deployment. Keep the built-in fallback for local development only.
+
+---
+
+## คู่มือภาษาไทย
+
 เว็บ full-stack สำหรับดู **ทีวีสดจากทั่วโลก** แคตตาล็อกมาจาก [iptv-org](https://github.com/iptv-org/api) เล่นผ่านเครื่องเล่น HLS และมีพร็อกซีมีเดียที่ลงลายเซ็นฝั่งเซิร์ฟเวอร์
 
 ## ฟีเจอร์
@@ -44,7 +62,7 @@ MEDIA_SIGNING_SECRET=ใส่รหัสลับแบบสุ่ม
 - **Next.js App Router** — หน้า SSR + Route Handlers
 - **แคตตาล็อกเซิร์ฟเวอร์** — รวมช่อง สตรีม โลโก้ ประเทศ หมวดหมู่ (แคชในหน่วยความจำ 45 นาที)
 - **`/api/play/[id]`** — ดึงเพลย์ลิสต์ของช่องจากแคตตาล็อก
-- **`/api/media`** — พร็อกซีเซ็กเมนต์/เพลย์ลิสต์ HLS ด้วย HMAC กัน SSRF และเขียน URL ใหม่
+- **`/api/media`** — พร็อกซีเซ็กเมนต์/เพลย์ลิสต์ HLS ด้วย HMAC และเขียน URL ใหม่
 - **โลโก้ช่อง** — โหลดตรงจาก CDN ที่เร็ว (เช่น Wikimedia) ใช้ตัวอักษรย่อเป็นภาพสำรองทันที และพร็อกซี `/api/logo` เฉพาะโฮสต์ที่บล็อก hotlink เช่น imgur
 - **hls.js** — เล่นในเบราว์เซอร์
 
