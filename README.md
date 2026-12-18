@@ -1,4 +1,4 @@
-# ![JOJO DEV TV](docs/neon/cover.svg?v=action1)
+# ![JOJO DEV TV](docs/neon/cover.svg?v=shift1)
 
 [Watch live](https://jojo-dev-tv.vercel.app) · [Browse channels](https://jojo-dev-tv.vercel.app/browse) · [Catalog](src/lib/catalog.ts) · [Player](src/components/player.tsx)
 
